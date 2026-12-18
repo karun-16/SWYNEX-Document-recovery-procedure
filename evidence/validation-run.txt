@@ -1,0 +1,29 @@
+SWYNEX Task 04 — Recovery validation evidence
+Test cases: 5
+Passed: 5
+Failed: 0
+Overall: PASS
+
+All destructive simulations ran inside a temporary directory.
+Original inputs were not modified.
+
+T01 Normal backup and integrity check: PASS
+  Expected: Backup created; every file matches manifest SHA-256
+  Observed: Verified 4 files; all SHA-256 checks passed
+  Evidence: Temporary backup manifest and checksum verification
+T02 Rollback modified working copy: PASS
+  Expected: Restore returns modified file to its known-good SHA-256
+  Observed: Restored hash matches backup: True
+  Evidence: Temporary working copy; before/after hash comparison
+T03 Recover deleted file: PASS
+  Expected: Missing file is restored and matches backup SHA-256
+  Observed: File exists and hash matches backup: True
+  Evidence: Temporary deleted-file recovery; checksum comparison
+T04 Empty source validation: PASS
+  Expected: Reject empty source; do not create a misleading backup
+  Observed: Rejected as expected: Source directory is empty; no backup created.
+  Evidence: Temporary empty directory test
+T05 Backup integrity violation: PASS
+  Expected: Reject altered backup file when SHA-256 differs from manifest
+  Observed: Rejected as expected: Checksum mismatch for backup file: practice-data.csv
+  Evidence: Temporary tampered backup; manifest comparison

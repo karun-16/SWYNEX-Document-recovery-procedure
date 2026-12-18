@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal backup and integrity check,Backup created; every file matches manifest SHA-256,Verified 4 files; all SHA-256 checks passed,PASS,Temporary backup manifest and checksum verification
+T02,Rollback modified working copy,Restore returns modified file to its known-good SHA-256,Restored hash matches backup: True,PASS,Temporary working copy; before/after hash comparison
+T03,Recover deleted file,Missing file is restored and matches backup SHA-256,File exists and hash matches backup: True,PASS,Temporary deleted-file recovery; checksum comparison
+T04,Empty source validation,Reject empty source; do not create a misleading backup,Rejected as expected: Source directory is empty; no backup created.,PASS,Temporary empty directory test
+T05,Backup integrity violation,Reject altered backup file when SHA-256 differs from manifest,Rejected as expected: Checksum mismatch for backup file: practice-data.csv,PASS,Temporary tampered backup; manifest comparison

@@ -1,0 +1,7 @@
+{
+  "source_file": "inputs/practice-data.csv",
+  "description": "Supplied synthetic Task 04 practice input; preserved unchanged.",
+  "sha256": "005bd74e05452f0f2dbb647802de6d5a595df94f0563b528e2295dc3619d7be2",
+  "size_bytes": 677,
+  "record_count_excluding_header": 24
+}
